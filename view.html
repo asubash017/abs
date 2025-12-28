@@ -1,0 +1,20 @@
+<!-- Booking Widget for ABC Motor Workshop -->
+<div id="booking-widget-wueSO47S"></div>
+<script>
+(function() {
+    var iframe = document.createElement('iframe');
+    iframe.src = 'http://localhost:8000/widget/abc-motor-workshop';
+    iframe.width = '100%';
+    iframe.height = '100%';
+    iframe.frameBorder = '0';
+    iframe.style.border = 'none';
+    iframe.style.borderRadius = '8px';
+    iframe.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+    iframe.title = 'Book Appointment';
+    
+    var container = document.getElementById('booking-widget-wueSO47S');
+    if (container) {
+        container.appendChild(iframe);
+    }
+})();
+</script>

@@ -1,0 +1,18 @@
+public function saveGeneratedSlots($slots)
+{
+    // Delete old available slots for this date range to avoid duplicates
+    Slot::where('team_member_id', $this->teamMemberId)
+        ->where('service_id', $this->serviceId)
+        ->where('status', 'available')
+        ->whereBetween('date', [$this->startDate, $this->endDate])
+        ->delete();
+    
+    // Insert new slots in batches for performance
+    $chunks = array_chunk($slots, 100);
+    
+    foreach ($chunks as $chunk) {
+        Slot::insert($chunk);
+    }
+    
+    return count($slots);
+}

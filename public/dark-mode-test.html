@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Mode Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Dark mode script (must run before page renders) -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('color-theme') || 'system';
+            console.log('Saved theme:', savedTheme);
+            
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+                console.log('Applied: dark mode');
+            } else if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+                console.log('Applied: light mode');
+            } else if (savedTheme === 'system') {
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    document.documentElement.classList.add('dark');
+                    console.log('Applied: system dark mode');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    console.log('Applied: system light mode');
+                }
+            }
+        })();
+    </script>
+</head>
+<body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white min-h-screen p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold mb-8">Dark Mode Test Page</h1>
+        
+        <div class="bg-gray-100 dark:bg-gray-800 p-6 rounded-lg mb-6">
+            <h2 class="text-xl font-semibold mb-4">Current Status</h2>
+            <div class="space-y-2">
+                <p><strong>Saved Theme:</strong> <span id="saved-theme"></span></p>
+                <p><strong>Has Dark Class:</strong> <span id="has-dark"></span></p>
+                <p><strong>System Prefers Dark:</strong> <span id="system-dark"></span></p>
+            </div>
+        </div>
+
+        <div class="bg-blue-50 dark:bg-blue-900 p-6 rounded-lg mb-6">
+            <h2 class="text-xl font-semibold mb-4">Quick Actions</h2>
+            <div class="flex gap-4 flex-wrap">
+                <button onclick="setTheme('light')" class="px-4 py-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded hover:bg-gray-50 dark:hover:bg-gray-600">
+                    Set Light Mode
+                </button>
+                <button onclick="setTheme('dark')" class="px-4 py-2 bg-gray-800 text-white border border-gray-700 rounded hover:bg-gray-700">
+                    Set Dark Mode
+                </button>
+                <button onclick="setTheme('system')" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                    Set System Mode
+                </button>
+                <button onclick="clearTheme()" class="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700">
+                    Clear Theme
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-green-50 dark:bg-green-900 p-6 rounded-lg">
+            <h2 class="text-xl font-semibold mb-4">Visual Test</h2>
+            <p class="mb-2">If you can see this clearly, the theme is working:</p>
+            <ul class="list-disc list-inside space-y-1">
+                <li>Light mode: White background, dark text</li>
+                <li>Dark mode: Dark background, light text</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function updateStatus() {
+            document.getElementById('saved-theme').textContent = localStorage.getItem('color-theme') || 'not set';
+            document.getElementById('has-dark').textContent = document.documentElement.classList.contains('dark') ? 'Yes' : 'No';
+            document.getElementById('system-dark').textContent = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'Yes' : 'No';
+        }
+
+        function setTheme(theme) {
+            localStorage.setItem('color-theme', theme);
+            
+            if (theme === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else if (theme === 'light') {
+                document.documentElement.classList.remove('dark');
+            } else if (theme === 'system') {
+                if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    document.documentElement.classList.add('dark');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                }
+            }
+            
+            updateStatus();
+            console.log('Theme set to:', theme);
+        }
+
+        function clearTheme() {
+            localStorage.removeItem('color-theme');
+            document.documentElement.classList.remove('dark');
+            updateStatus();
+            console.log('Theme cleared');
+        }
+
+        // Update status on load
+        updateStatus();
+    </script>
+</body>
+</html>
